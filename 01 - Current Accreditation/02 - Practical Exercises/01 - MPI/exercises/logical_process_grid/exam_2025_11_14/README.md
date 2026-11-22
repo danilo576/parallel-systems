@@ -4,6 +4,12 @@
 
 ![Donji trougao mreže i slanje glavne dijagonale iz P0](lower_triangle_group_sketch.png)
 
+### Primer za 9 procesa
+
+![Donji trougao mreže 3 × 3 i raspodela dijagonale](lower_triangle_nine_processes_sketch.png)
+
+[Prompt za skicu](lower_triangle_nine_processes_sketch_prompt.txt)
+
 ## Postupak
 
 1. Za p = q² procesa, polju `(i, j)` odgovara globalni rang `i*q + j`. Dve petlje upisuju u `lower_ranks` sve rangove za koje važi `i >= j`. Za mrežu 2 × 2 to je lista `[0, 2, 3]`.
