@@ -8,7 +8,7 @@ Napisati MPI program koji na osnovu matrica A i B dimenzija n × n generiše mat
 
 ## Postupak
 
-1. Odredimo q i proverimo uslove `q*q == size` i `N % q == 0`. Veličina bloka je `k = N/q`, a koordinate procesa su `row = rank/q` i `col = rank%q`. Proces dobija vrste `row*k` do `(row+1)*k-1` i kolone `col*k` do `(col+1)*k-1`.
+1. Izračunamo `q = (int)sqrt(size)` i proverimo uslove `q*q == size` i `N % q == 0`. Veličina bloka je `k = N/q`, a koordinate procesa su `row = rank/q` i `col = rank%q`. Proces dobija vrste `row*k` do `(row+1)*k-1` i kolone `col*k` do `(col+1)*k-1`.
 2. `MPI_Type_vector(k, k, N, MPI_DOUBLE, &block_type)` opisuje k vrsta od po k elemenata, sa korakom N između početaka vrsta. P0 šalje jedan takav blok direktno iz A i jedan iz B svakom drugom procesu. `MPI_Recv` prima iste k² vrednosti u kontinualan lokalni blok. P0 svoj blok kopira, čime izbegava blokirajuće slanje samom sebi.
 3. P0 inicijalizuje `alpha = 2.0` i operacijom `MPI_Bcast` šalje skalar svim procesima u `MPI_COMM_WORLD`, sa korenom 0.
 4. Svaki proces računa `local_c_block[i][j] = alpha * local_a_block[i][j] + local_b_block[i][j]`. Svaki element C zavisi samo od odgovarajućih elemenata A i B, pa je lokalni blok već konačan. Nije potrebna redukcija.
@@ -34,7 +34,7 @@ Boja označava vlasnika bloka, dosledno u matricama i logičkoj mreži. Strelice
 ## Prevođenje i pokretanje
 
 ```sh
-mpicc -std=c99 -Wall -Wextra -pedantic mpi_block_matrix_sum.c -o mpi_block_matrix_sum
+mpicc -std=c99 -Wall -Wextra -pedantic mpi_block_matrix_sum.c -o mpi_block_matrix_sum -lm
 mpirun --oversubscribe -np 16 ./mpi_block_matrix_sum
 ```
 

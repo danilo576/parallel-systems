@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <mpi.h>
@@ -21,7 +22,7 @@
  */
 int main(int argc, char *argv[])
 {
-    int rank, size, q = 1;
+    int rank, size;
     double a[N][N], b[N][N], c[N][N], alpha;
     MPI_Comm row_comm, col_comm;
     MPI_Datatype block_type, column_strip_type, resized_column_strip_type;
@@ -30,8 +31,7 @@ int main(int argc, char *argv[])
     MPI_Comm_rank(MCW, &rank);
     MPI_Comm_size(MCW, &size);
 
-    while (q < size / q)
-        q++;
+    int q = (int)sqrt(size);
     if (q * q != size || N <= 0 || N % q != 0)
     {
         if (rank == 0)
