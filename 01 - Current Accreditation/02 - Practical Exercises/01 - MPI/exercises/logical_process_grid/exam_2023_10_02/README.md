@@ -141,3 +141,9 @@ Rešenje je kompajlirano bez upozorenja i izvršeno sa 4 i 16 procesa. Za oba po
 - `01 - Current Accreditation/04 - Additional Materials/Paralelni sistemi/elfak-parallel-systems-main/Priprema/MPIFiles/jun-2021/Source.c` za MPI upis sa pomerajima i kolektivni upis fajla. Ova putanja je relativna u odnosu na koren projekta.
 
 Skica je generisana ugrađenim imagegen alatom po uzoru na obojenu skicu prethodnog zadatka. Prompt je sačuvan u `matrix_vector_sketch_prompt.txt`. Svaki proces ima svoju boju, a njegova četiri elementa u matrici obojena su dosledno. Strelice upisa prikazuju logički tok, dok tabela ispod fajla navodi oba indeksa koja upisuje svaki proces.
+
+## Dopunjena skica za 16 procesa
+
+![Ciklična raspodela, redukcija i upis u okt2-c.dat](cyclic_distribution_file_sketch.png)
+
+[Prompt za dopunjenu skicu](cyclic_distribution_file_sketch_prompt.txt)
