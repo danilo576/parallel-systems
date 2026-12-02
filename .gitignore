@@ -18,6 +18,7 @@
 !CMakeLists.txt
 !.vscode/tasks.json
 !.vscode/c_cpp_properties.json
+!/01 - Current Accreditation/02 - Practical Exercises/03 - CUDA/exercises/CUDA_Paralelni_sistemi.ipynb
 
 # Generisani fajlovi i lokalna podešavanja, bez obzira na ekstenziju.
 .git/
