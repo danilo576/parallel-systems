@@ -35,6 +35,10 @@ Nisu potrebni slanje vektora B, dodatne potvrde prijema ili barijere.
 
 ![Raspodela kolona i sabiranje doprinosa u procesu P2](distribution_sketch.png)
 
+### Skica za Apple Watch Series 11 (46 mm)
+
+![Raspodela kolona i rezultat na procesu P2](watch_sketch.png)
+
 ```text
        P0     P1     P2
 A = [ 1  2 | 3  4 | 5  6 ]

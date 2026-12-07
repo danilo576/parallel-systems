@@ -1,0 +1,8 @@
+# CUDA
+
+- Kada se jedan rezultat dobija spajanjem doprinosa iz više CUDA blokova i traži se efikasno rešenje, koristi dvostepenu paralelnu redukciju. Ovo važi za minimum, maksimum, zbir, brojanje, skalarni proizvod i druge rezultate koji se mogu dobiti spajanjem parcijalnih rezultata. Ako zadatak traži više statistika, kao što su zbir i maksimum, čuvaj parcijalnu vrednost za svaku od njih.
+- U prvom kernelu svaka nit računa lokalni doprinos, a blok redukuje doprinose u shared memoriji operacijom iz zadatka. Niti bez podataka započinju neutralnom vrednošću za tu operaciju. Nit 0 upisuje parcijalni rezultat bloka u globalnu memoriju na poziciju `blockIdx.x`.
+- U drugom kernelu pokreni jedan blok za završnu redukciju. Niti prolaze kroz parcijalne rezultate grid-stride petljom, a blok ih spaja istom operacijom. Rezultat je dostupan narednom kernelu u istom stream-u. Ako se rezultat izvodi iz više redukovanih vrednosti, kao što je prosek iz zbira i broja elemenata, izračunaj ga nakon njihovog spajanja.
+- Kada je za rezultat dovoljan jedan blok, koristi jedan kernel. Ako je prikladna atomska operacija, koristi shared skalarnu promenljivu po rezultatu i sinhronizuj niti posle inicijalizacije i pre čitanja rezultata.
+- Kod dvostepene redukcije koristi drugi kernel za spajanje parcijalnih rezultata i izbegavaj da svi blokovi ažuriraju isti globalni skalar atomskim operacijama kao što su `atomicMin`, `atomicMax` i `atomicAdd`. Ako zadatak izričito zahteva atomsku operaciju, prati njegov tekst.
+- Ispravljaj zadatke pojedinačno. Uskladi objašnjenje i kod u notebooku i opiši šta je izmenjeno za pregled u VS Code-u. Za pokretanje koristi Google Colab sa GPU-om.
